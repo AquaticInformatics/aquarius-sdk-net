@@ -4,6 +4,10 @@ This page highlights some changes in the SDK.
 
 Not all changes will be listed, but you can always [compare by version tags](https://github.com/AquaticInformatics/aquarius-sdk-net/compare/v26.2.1...v26.3.0) to see the full source code difference.
 
+### 26.3.2
+- Updated the service models for the AQUARIUS Samples 2026.11 release.
+- Updated the .NET service models for `Quantity.Value` to be nullable `double`.
+
 ### 26.3.1
 - Updated the service models for the AQUARIUS Samples 2026.9 release.
 

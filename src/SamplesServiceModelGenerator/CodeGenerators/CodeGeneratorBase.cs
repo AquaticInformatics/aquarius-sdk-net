@@ -56,6 +56,11 @@ namespace SamplesServiceModelGenerator.CodeGenerators
 
         protected string ResolveTypeName(ITypedItem item)
         {
+            // A property-scoped alias, in the form "Definition.property=Type", takes precedence over type aliases
+            if (item is Property { Owner: { } owner } property
+                && Aliases.TryGetValue($"{owner.Name}.{property.Name}", out var propertyAlias))
+                return propertyAlias;
+
             var typeName = TypeMapper.Map(item);
 
             return Aliases.TryGetValue(typeName, out var aliasedType)
