@@ -1,6 +1,6 @@
-// Date: 2026-12-04T12:42:13.2025497-07:00
-// Base URL: https://aqts-connector-integration-test-first-sync.aqstest.com/api/swagger.json
-// Source: AQUARIUS Samples API (2026.11.8409)
+// Date: 2026-12-04T12:48:16.2077042-07:00
+// Base URL: https://demo.aqsamples.com/api/swagger.json
+// Source: AQUARIUS Samples API (2026.10.8360)
 
 using System;
 using System.Collections.Generic;
@@ -15,7 +15,7 @@ namespace Aquarius.Samples.Client.ServiceModel
 {
     public static class Current
     {
-        public static readonly AquariusServerVersion Version = AquariusServerVersion.Create("2026.11.8409");
+        public static readonly AquariusServerVersion Version = AquariusServerVersion.Create("2026.10.8360");
     }
 
     [Route("/v1/accessgroups", "GET")]
@@ -4310,11 +4310,11 @@ namespace Aquarius.Samples.Client.ServiceModel
     public class InputPart
     {
         public string FileName { get; set; }
+        public object Headers { get; set; }
         public InputStream Body { get; set; }
         public MediaType MediaType { get; set; }
         public string BodyAsString { get; set; }
         public bool ContentTypeFromMessage { get; set; }
-        public object Headers { get; set; }
     }
 
     public class InputStream
