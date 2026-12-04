@@ -108,7 +108,8 @@ namespace SamplesServiceModelGenerator
         {
             {TargetLanguage.CSharp, string.Join(";",
                 "DomainDateTime=DateTimeOffset?",
-                "DomainDateTimeRange=TimeRange")},
+                "DomainDateTimeRange=TimeRange",
+                "Quantity.value=double?")},
             {TargetLanguage.Java, string.Join(";",
                 "DomainDateTime=OffsetDateTime",
                 "DomainDateTimeRange=Interval")},
@@ -225,7 +226,7 @@ namespace SamplesServiceModelGenerator
                 new Option {Key = "Filename", Setter = value => _filename[_targetLanguage] = value, Getter = () => _filename[_targetLanguage], Description = "Filename for the generated service model code"},
                 new Option {Key = "Namespace", Setter = value => _namespace[_targetLanguage] = value, Getter = () => _namespace[_targetLanguage], Description = "Namespace for the generated service model"},
                 new Option {Key = "UsingDirectives", Setter = value => _usingDirectives[_targetLanguage] = value, Getter = () => _usingDirectives[_targetLanguage], Description = "using directives (semicolon-separated) for the generated service model"},
-                new Option {Key = "Aliases", Setter = value => _aliases[_targetLanguage] = value, Getter = () => _aliases[_targetLanguage], Description = "Type aliases (semicolon-separated) in SwaggerType=AliasType format"},
+                new Option {Key = "Aliases", Setter = value => _aliases[_targetLanguage] = value, Getter = () => _aliases[_targetLanguage], Description = "Type aliases (semicolon-separated) in SwaggerType=AliasType format. Use Definition.property=AliasType to alias a single property"},
                 new Option {Key = "Obsolete", Setter = value => _obsoleteDtos[_targetLanguage] = value, Getter = () => _obsoleteDtos[_targetLanguage], Description = "Obsolete DTOs (semicolon-separated) in ObsoleteDtoName=PreferredDtoName format"},
                 new Option {Key = "Fixups", Setter = value => _fixups = value, Getter = () => _fixups, Description = "Fixups (semicolon-separated) in Verb:Route=RequestDtoName format"},
                 new Option {Key = "Enums", Setter = value => _enums = value, Getter = () => _enums, Description = "Enum overrides (semicolon-separated) in EnumTypeName=fieldName.Value1,...,ValueN format"},

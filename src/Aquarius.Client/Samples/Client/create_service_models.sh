@@ -19,7 +19,7 @@ show_usage() {
 }
 
 GeneratorProjectPath=../../../SamplesServiceModelGenerator/SamplesServiceModelGenerator.csproj
-Generator=../../../SamplesServiceModelGenerator/bin/Release/net8.0/SamplesServiceModelGenerator.dll
+Generator=../../../SamplesServiceModelGenerator/bin/Release/net10.0/SamplesServiceModelGenerator.dll
 
 ServerName=$1
 OutputPath=$2
