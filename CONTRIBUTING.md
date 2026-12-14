@@ -40,16 +40,19 @@ publishing. These builds produce `0.0.0-ci.<run-number>` packages as workflow
 artifacts.
 
 To release, push an unused `vMAJOR.MINOR.PATCH` tag on a commit already merged
-to `develop`, for example:
+to upstream `develop`. Here, `origin` is your personal fork and `upstream` is
+`https://github.com/AquaticInformatics/aquarius-sdk-net.git`. For example:
 
 ```powershell
+git fetch upstream develop
 git tag v26.3.4 <commit-sha>
-git push origin v26.3.4
+git push upstream v26.3.4
 ```
 
 The tag is the only release version source. For a new quarter, choose a tag such
 as `v26.4.0`, followed next quarter by `v27.1.0`. No version file or bump job is
-needed. Each tag builds and tests before publishing.
+needed. Each tag builds and tests before publishing. Release tags must be pushed
+to `upstream`, not your fork.
 
 Before the first release, configure a NuGet trusted publishing policy for owner
 `AquaticInformatics`, repository `aquarius-sdk-net`, workflow filename `build.yml`,
@@ -73,9 +76,10 @@ the failed jobs to retry the same version rather than moving the tag.
 
 We actively welcome your pull requests.
 
-1. Fork the repo and create your branch from `develop`.
-2. If you've added code that should be tested, add tests.
-4. Ensure the test suite passes.
+1. Fork the repo, with your fork as `origin` and the official repository as `upstream`.
+2. Create your branch from `upstream/develop` and push it to `origin`.
+3. If you've added code that should be tested, add tests.
+4. Ensure the test suite passes and open a PR from your fork to upstream `develop`.
 
 ## License
 
