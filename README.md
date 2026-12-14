@@ -1,6 +1,6 @@
 # AQUARIUS SDK for .NET 
 
-[![Build status](https://ci.appveyor.com/api/projects/status/n92nyb7xbosplh9q/branch/develop?svg=true)](https://ci.appveyor.com/project/SystemsAdministrator/aquarius-sdk-net/branch/develop)
+[![Build status](https://github.com/AquaticInformatics/aquarius-sdk-net/actions/workflows/build.yml/badge.svg?branch=develop)](https://github.com/AquaticInformatics/aquarius-sdk-net/actions/workflows/build.yml)
 
 The **AQUARIUS SDK for .NET** enables .NET developers to easily work with the [AQUARIUS Platform](http://aquaticinformatics.com/products/) of environmental monitoring products.
 
