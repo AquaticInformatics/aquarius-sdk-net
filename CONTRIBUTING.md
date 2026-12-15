@@ -33,13 +33,30 @@ Run the fixture explicitly with the Bash script (from the repository root):
 bash src/test_samples_integration.sh
 ```
 
+## Releases
+
+GitHub Actions builds and tests pull requests and pushes to `develop` without
+publishing. These builds produce `0.0.0-ci.<run-number>` packages as workflow
+artifacts.
+
+To release, push an unused `vMAJOR.MINOR.PATCH` tag on a commit already merged
+to upstream `develop`. Here, `origin` is your personal fork and `upstream` is
+`https://github.com/AquaticInformatics/aquarius-sdk-net.git`. For example:
+
+```powershell
+git fetch upstream develop
+git tag v26.3.4 <commit-sha>
+git push upstream v26.3.4
+```
+
 ## Pull Requests
 
 We actively welcome your pull requests.
 
-1. Fork the repo and create your branch from `develop`.
-2. If you've added code that should be tested, add tests.
-4. Ensure the test suite passes.
+1. Fork the repo, with your fork as `origin` and the official repository as `upstream`.
+2. Create your branch from `upstream/develop` and push it to `origin`.
+3. If you've added code that should be tested, add tests.
+4. Ensure the test suite passes and open a PR from your fork to upstream `develop`.
 
 ## License
 
