@@ -49,29 +49,6 @@ git tag v26.3.4 <commit-sha>
 git push upstream v26.3.4
 ```
 
-The tag is the only release version source. For a new quarter, choose a tag such
-as `v26.4.0`, followed next quarter by `v27.1.0`. No version file or bump job is
-needed. Each tag builds and tests before publishing. Release tags must be pushed
-to `upstream`, not your fork.
-
-Before the first release, configure a NuGet trusted publishing policy for owner
-`AquaticInformatics`, repository `aquarius-sdk-net`, workflow filename `build.yml`,
-and environment `nuget`. Scope it to `Aquarius.SDK` and `Aquarius.SDK.Legacy`.
-The policy must belong to an account or organization that owns both packages.
-The workflow uses NuGet user `OpenSourceAquatics`; set the GitHub Actions variable
-`NUGET_USER` if the policy uses a different username.
-
-Create the GitHub environment `nuget` and restrict its deployment tags to `v*`.
-Disable the old AppVeyor project and replace any required AppVeyor status checks
-with the GitHub Actions `build` check before merging this migration. Revoke the
-old publishing API key in NuGet; deleting the AppVeyor configuration does not
-revoke it.
-
-The workflow publishes both packages using short-lived OIDC credentials and
-creates a GitHub release containing the packages. No stored NuGet API key or
-additional GitHub token is required. If publishing fails after tagging, rerun
-the failed jobs to retry the same version rather than moving the tag.
-
 ## Pull Requests
 
 We actively welcome your pull requests.
