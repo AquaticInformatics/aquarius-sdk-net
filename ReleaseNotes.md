@@ -2,10 +2,10 @@
 
 This page highlights some changes in the SDK.
 
-Not all changes will be listed, but you can always [compare by version tags](https://github.com/AquaticInformatics/aquarius-sdk-net/compare/v26.2.1...v26.3.0) to see the full source code difference.
+Not all changes will be listed, but you can always [compare by version tags](https://github.com/AquaticInformatics/aquarius-sdk-net/compare/v26.3.3...v26.4.0) to see the full source code difference.
 
-### 2x.x.x
-- Updated the service models for the AQUARIUS Time-Series 202x.x release.
+### 26.4.0
+- Updated the service models for the AQUARIUS Time-Series 2026.4 release.
 
 ### 26.3.3
 - Updated the service models for the AQUARIUS Samples 2026.10 release.
